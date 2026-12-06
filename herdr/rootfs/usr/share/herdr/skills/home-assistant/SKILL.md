@@ -1,6 +1,6 @@
 ---
 name: home-assistant
-description: Mit Home Assistant aus dem herdr-Add-on sprechen. Nutzen beim Lesen von Entitätszuständen, Aufrufen von Diensten, Rendern von Templates, Prüfen der Konfiguration, Bearbeiten von Registries oder Storage-Dashboards über die WebSocket-API, Verwalten anderer Add-ons oder um den Nutzer nach einer langen Aufgabe zu benachrichtigen.
+description: Mit Home Assistant aus dem herdr-Add-on sprechen. Nutzen beim Lesen von Entitätszuständen, Aufrufen von Diensten, Rendern von Templates, Prüfen der Konfiguration, Bearbeiten von Registries oder Storage-Dashboards über die WebSocket-API, Verwalten anderer Add-ons, Updates von Core, Add-ons und Marketplace-Integrationen oder um den Nutzer nach einer langen Aufgabe zu benachrichtigen.
 ---
 
 Das herdr-Add-on bringt kleine CLI-Werkzeuge mit, die sich mit `$SUPERVISOR_TOKEN`
@@ -27,9 +27,35 @@ oder Python-Clients.
   `ha-ws`.
 - Templates zum Testen rendern: `ha-api POST template '{"template": "{{ ... }}"}'`.
 - Das Add-on läuft mit der Supervisor-Rolle `manager`. Das herdr-Add-on selbst
-  nicht neu starten, stoppen oder umkonfigurieren (das beendet die Sitzung) und
-  vor einem Neustart von Core oder anderen Add-ons nachfragen.
+  nicht neu starten, stoppen oder umkonfigurieren (das beendet die Sitzung). Ob
+  vor einem Neustart von Core oder anderen Add-ons nachgefragt wird, regelt der
+  Berechtigungsmodus in `~/.claude/CLAUDE.md`.
 - Wenn eine lange oder unbeaufsichtigte Aufgabe fertig ist, `ha-notify` ausführen.
+
+## Updates
+
+- Offene Updates: `ha-state update. | awk '$2=="on"'`, Versionen und
+  `release_url` mit `ha-state update.<name> -a`. Vor dem Update die Release-Notes
+  lesen (`gh release view <tag> -R <owner/repo>`) und Breaking Changes mit der
+  Konfiguration abgleichen (`grep -rn <entity> /config --exclude-dir=.storage`).
+- Add-ons und Integrationen: `ha-api POST services/update/install
+  '{"entity_id":"update.<name>"}'`. `"backup": true` nur, wenn der Nutzer es will.
+- Core: `ha core update` (wartet, bis Core wieder läuft). Mit `update.install`
+  reißt beim Neustart die Verbindung ab und der Aufruf meldet einen Fehler.
+- Marketplace (eingebaut, früher HACS): Bricht `update.install` mit „Open the
+  Marketplace and read the warning first“ ab, obwohl der Nutzer den Hinweis
+  bestätigt hat, liegt das daran, dass die Bestätigung pro Benutzer gilt und das
+  Add-on als Benutzer „Supervisor“ spricht. Prüfen mit
+  `ha-ws marketplace/info | jq .warning_accepted`; ist es `false`, den Nutzer
+  fragen und mit `ha-ws marketplace/warning/accept` bestätigen. Weitere Befehle:
+  `marketplace/repositories/list`, `marketplace/repository/install`.
+- Integrationen aus dem Marketplace brauchen danach einen Neustart von Core
+  (Repair `restart_required`, `ha-ws repairs/list_issues`). Mehrere Updates
+  sammeln und einmal neu starten, am besten zusammen mit einem Core-Update.
+- Nach dem Neustart: `ha-ws repairs/list_issues` und
+  `ha core logs | grep -E 'ERROR|WARNING'`. Neue Entities einer bestehenden
+  Integration können andere IDs bekommen als die alten (z. B. mit Raum-Präfix);
+  an das vorhandene Schema angleichen, bevor Automationen sie nutzen.
 
 ## Stolperfallen
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.1
+
+- Skill `home-assistant`: neuer Abschnitt „Updates“ (Release-Notes prüfen, Core
+  per `ha core update`, Neustarts bündeln, danach Repairs und Logs prüfen)
+- Marketplace-Updates per API: Die Bestätigung des Warnhinweises gilt pro
+  Benutzer; der Skill erklärt, wie der Supervisor-Benutzer des Add-ons sie mit
+  `ha-ws marketplace/warning/accept` bekommt
+- Skill `home-assistant`: Rückfrage vor Neustarts richtet sich nach dem
+  Berechtigungsmodus
+
 ## 1.7.0
 
 - Neue Option `esphome_mcp` (Standard an): trägt den MCP-Server `esphome` für
