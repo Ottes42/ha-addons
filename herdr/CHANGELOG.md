@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3
+
+- HA CLI 6.1.1 (schlankeres Binary, neuer Befehl `ha repl`; Token weiter per
+  `SUPERVISOR_TOKEN`)
+
 ## 1.7.2
 
 - herdr 0.9.5 (u. a. sicherere Session-Saves, Server überlebt Ressourcenmangel)
