@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.2
+
+- herdr 0.9.5 (u. a. sicherere Session-Saves, Server überlebt Ressourcenmangel)
+- Basis-Image debian-base 9.6.0, Node.js 24.24.0, HA CLI 5.7.0, gh 2.107.0,
+  uv 0.13.15, yq 4.54.3
+
 ## 1.7.1
 
 - Skill `home-assistant`: neuer Abschnitt „Updates“ (Release-Notes prüfen, Core

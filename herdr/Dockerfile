@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.5.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/debian-base:9.6.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -17,19 +17,19 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG BUILD_ARCH=amd64
 # renovate: datasource=github-releases depName=herdrdev/herdr extractVersion=^v(?<version>.+)$
-ARG HERDR_VERSION="0.9.3"
+ARG HERDR_VERSION="0.9.5"
 # renovate: datasource=github-releases depName=tsl0922/ttyd
 ARG TTYD_VERSION="1.7.7"
 # renovate: datasource=github-releases depName=home-assistant/cli
-ARG HA_CLI_VERSION="5.5.0"
+ARG HA_CLI_VERSION="5.7.0"
 # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
-ARG YQ_VERSION="4.54.1"
+ARG YQ_VERSION="4.54.3"
 # renovate: datasource=node-version depName=node
-ARG NODE_VERSION="24.22.0"
+ARG NODE_VERSION="24.24.0"
 # renovate: datasource=github-releases depName=cli/cli extractVersion=^v(?<version>.+)$
-ARG GH_VERSION="2.102.0"
+ARG GH_VERSION="2.107.0"
 # renovate: datasource=github-releases depName=astral-sh/uv
-ARG UV_VERSION="0.13.1"
+ARG UV_VERSION="0.13.15"
 # hadolint ignore=DL3008
 RUN \
     apt-get update \
