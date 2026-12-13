@@ -3,5 +3,22 @@
   "extends": [
     "config:recommended",
     "customManagers:dockerfileVersions"
+  ],
+  "timezone": "Europe/Berlin",
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "description": "Minor/Patch: ein PR pro Woche, Add-on-Version +1 Patch, Automerge bei grüner CI",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "herdr tools",
+      "automerge": true,
+      "bumpVersions": [
+        {
+          "filePatterns": ["herdr/config.yaml"],
+          "matchStrings": ["version:\\s*\"(?<version>[^\"]+)\""],
+          "bumpType": "patch"
+        }
+      ]
+    }
   ]
 }
